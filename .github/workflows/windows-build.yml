@@ -1,0 +1,66 @@
+name: Build Infinite Mirror (Windows)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Check out Infinite Mirror
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Set up MSYS2 UCRT64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-libplist
+            mingw-w64-ucrt-x86_64-gstreamer
+            mingw-w64-ucrt-x86_64-gst-plugins-base
+            mingw-w64-ucrt-x86_64-gst-plugins-good
+            mingw-w64-ucrt-x86_64-gst-plugins-bad
+            mingw-w64-ucrt-x86_64-gst-libav
+
+      - name: Compile UxPlay and stage the portable receiver
+        shell: msys2 {0}
+        run: bash scripts/build-receiver.sh
+
+      - name: Publish the self-contained Windows application
+        shell: pwsh
+        run: |
+          dotnet publish src/InfiniteMirror/InfiniteMirror.csproj -c Release -r win-x64 --self-contained true -o dist/InfiniteMirror -p:PublishSingleFile=false
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
+          Copy-Item README.md,CHANGELOG.md,LICENSE,THIRD_PARTY.md -Destination dist/InfiniteMirror
+
+      - name: Verify packaged runtime without MSYS2 in PATH
+        shell: pwsh
+        run: ./scripts/smoke-test.ps1 -Package dist/InfiniteMirror
+
+      - name: Upload portable Windows x64 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Infinite-Mirror-Windows-x64
+          path: dist/InfiniteMirror/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
+
