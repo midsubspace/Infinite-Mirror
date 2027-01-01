@@ -9,7 +9,7 @@
     <Product>Infinite Mirror</Product>
     <Company>midsubspace</Company>
     <Version>0.1.0</Version>
-    <FileVersion>0.1.0.1</FileVersion>
+    <FileVersion>0.1.0.3</FileVersion>
     <Copyright>Copyright © 2026 midsubspace</Copyright>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
