@@ -3,13 +3,13 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  StartupUri="MainWindow.xaml">
  <Application.Resources>
-  <SolidColorBrush x:Key="PanelBrush" Color="#1A293C"/>
-  <SolidColorBrush x:Key="PrimaryBrush" Color="#44DBC4"/>
+  <SolidColorBrush x:Key="PanelBrush" Color="#17182E"/>
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#6997FF"/>
   <SolidColorBrush x:Key="InkBrush" Color="#ECF4FE"/>
-  <SolidColorBrush x:Key="MutedBrush" Color="#A9BACE"/>
+  <SolidColorBrush x:Key="MutedBrush" Color="#B1B4D0"/>
   <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource InkBrush}"/></Style>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="#263D56"/><Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+   <Setter Property="Background" Value="#292449"/><Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
    <Setter Property="Padding" Value="18,10"/><Setter Property="FontWeight" Value="SemiBold"/>
    <Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
@@ -27,7 +27,9 @@
     </Setter.Value>
    </Setter>
   </Style>
-  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{StaticResource InkBrush}"/><Setter Property="Margin" Value="0,6"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{StaticResource InkBrush}"/><Setter Property="Margin" Value="0,6"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><StackPanel Orientation="Horizontal"><Border x:Name="Track" Width="36" Height="20" CornerRadius="10" Background="#393951" Margin="0,0,9,0"><Ellipse x:Name="Knob" Width="14" Height="14" Fill="White" HorizontalAlignment="Left" Margin="3"/></Border><ContentPresenter VerticalAlignment="Center"/></StackPanel><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#7954E8"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ComboBox"><Setter Property="Foreground" Value="#17182E"/><Setter Property="Background" Value="#E1E4F5"/></Style>
+  <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="#17182E"/></Style>
  </Application.Resources>
 </Application>
 
