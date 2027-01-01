@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.1.1 — Build 5 (2027-01-01)
+
+- Cinematic blue and purple branding and application icon.
+- Shared icon for standalone installer, shortcuts and Windows uninstall listing.
+- In-app changelog and optional startup release notes.
+- GitHub release checks and checksum-verified installer downloads.
+- Dark native title bar on supported Windows versions.
+- Improved renderer dropdown contrast; preserved receiver settings and existing installer identity.
+- Installer remains unsigned; checksum verification does not prove publisher identity.
+- Published separately from the earlier Build 4 under tag `v0.1.1.5`.
+
+## v0.1.1 — Build 4
+
+- Published the standalone Windows x64 installer and SHA-256 checksum.
+- Applied the cinematic theme, toggle switches, and larger pairing PIN.
+
+## v0.1.0 — Build 3
+
+- Introduced the dark blue and purple interface.
+
+## v0.1.0 — Build 2
+
+- Added Windows installer packaging.
+
 ## v0.1.0 — Build 1 (2026-12-21)
 
 - Created original WPF control panel with start/stop, customizable AirPlay name and random session PIN.

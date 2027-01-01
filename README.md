@@ -1,16 +1,16 @@
 # Infinite Mirror
 
-**v0.1.0 • Build 1 — experimental Windows x64 AirPlay receiver**
+**v0.1.1 • Build 5 — experimental Windows x64 AirPlay receiver**
 
 Mirror your iPhone or iPad screen to a Windows 10/11 computer over your local network, without an iOS app, account, subscription, or cloud service.
 
-Infinite Mirror is an original WPF application that launches the open-source [UxPlay](https://github.com/FDH2/UxPlay) receiver and its GStreamer playback runtime. This first version is a proof of concept: the control window and the native video playback window are separate. iPhone compatibility, discovery, audio, orientation and end-to-end latency require real-device testing.
+Infinite Mirror is an original WPF application that launches the open-source [UxPlay](https://github.com/FDH2/UxPlay) receiver and its GStreamer playback runtime. This early version is a proof of concept: the control window and the native video playback window are separate. iPhone compatibility, discovery, audio, orientation and end-to-end latency require real-device testing.
 
 ## Download / run
 
-1. Open [GitHub Actions](https://github.com/midsubspace/Infinite-Mirror/actions/workflows/windows-build.yml).
-2. Select the latest successful Windows build and download **Infinite-Mirror-Windows-x64** under Artifacts. A GitHub sign-in may be necessary.
-3. Extract the entire ZIP to a folder, then open **InfiniteMirror.exe**. Do not move the EXE out of the folder; the neighboring receiver and .NET files are required.
+1. Open [GitHub Releases](https://github.com/midsubspace/Infinite-Mirror/releases/latest).
+2. Download **Infinite-Mirror-Setup-x64.exe** and run it. No extraction or separate runtime installation is needed.
+3. Follow the installer prompts to install or upgrade Infinite Mirror.
 4. Choose a device name (default **Infinite Mirror**) and click **Start receiver**.
 5. If Windows Firewall requests access for uxplay.exe, allow it on your trusted Private network only. Do not disable the firewall.
 6. On your iPhone, join the same local network, open Control Center > Screen Mirroring and choose your receiver.
@@ -19,7 +19,7 @@ Infinite Mirror is an original WPF application that launches the open-source [Ux
 
 The app is unsigned. The runtime is bundled; no separate MSYS2, Bonjour, .NET or GStreamer installation should be required on supported Windows versions. Windows 10 should be on a current supported/serviced build. This is not an Apple product or certified AirPlay receiver.
 
-## First-build features
+## Features
 
 - Start / stop the local receiver and set its advertised device name.
 - Session-generated PIN for first-time pairing. Previously trusted clients may reconnect without a new PIN.
@@ -27,7 +27,9 @@ The app is unsigned. The runtime is bundled; no separate MSYS2, Bonjour, .NET or
 - Direct3D 11 renderer (default) or automatic fallback; optional software H.264 decoding.
 - Receiver process status, bounded live diagnostics, copy / clear logs.
 - Settings stored in `%LOCALAPPDATA%\InfiniteMirror\settings.json`. PINs and diagnostic logs are not intentionally written to disk.
-- Portable Windows x64 build with self-contained .NET 8 and receiver dependencies.
+- Standalone Windows x64 installer with self-contained .NET 8 and receiver dependencies.
+- Branded application and installer icons, dark theme, and in-app changelog.
+- Check for updates manually or at launch, with optional release notes and checksum verification before launching an installer. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Troubleshooting
 

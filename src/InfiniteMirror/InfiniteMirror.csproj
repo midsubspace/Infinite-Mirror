@@ -8,11 +8,13 @@
     <AssemblyName>InfiniteMirror</AssemblyName>
     <Product>Infinite Mirror</Product>
     <Company>midsubspace</Company>
-    <Version>0.1.0</Version>
-    <FileVersion>0.1.0.3</FileVersion>
+    <Version>0.1.1.5</Version>
+    <ApplicationIcon>InfiniteMirror.ico</ApplicationIcon>
+    <FileVersion>0.1.1.5</FileVersion>
     <Copyright>Copyright © 2026 midsubspace</Copyright>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
+  <ItemGroup><Resource Include="InfiniteMirror.ico"/><Content Include="..\..\CHANGELOG.md" Link="CHANGELOG.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/></ItemGroup>
 </Project>
 

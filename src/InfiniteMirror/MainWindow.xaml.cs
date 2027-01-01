@@ -42,6 +42,7 @@ public partial class MainWindow : Window
             LoadSettings();
             AddLog("Start the receiver when you are ready to mirror.");
             poll.Start();
+            InitializeReleaseFeatures();
         };
         Closing += (_, e) =>
         {
@@ -130,7 +131,7 @@ public partial class MainWindow : Window
         var scanner = Path.Combine(runtime, "libexec", "gstreamer-1.0", "gst-plugin-scanner.exe");
         if (!File.Exists(exe) || !Directory.Exists(plugins) || !File.Exists(scanner))
         {
-            SetState("Receiver unavailable", "Extract the complete Windows ZIP and run the EXE inside it.", "#F5A677");
+            SetState("Receiver unavailable", "Reinstall Infinite Mirror using the official installer.", "#F5A677");
             AddLog("Receiver or GStreamer plugins missing: " + runtime);
             return;
         }
